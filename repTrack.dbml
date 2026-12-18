@@ -1,0 +1,146 @@
+Table User {
+id int [pk]
+email varchar [not null]
+username varchar [not null, unique]
+password_hash varchar [not null]
+}
+
+Table Workout {
+id int [pk]
+title varchar [not null]
+created timestamp [not null]
+user_id int [not null] //user fk
+notes varchar
+
+indexes {
+    (id, user_id) [unique]
+  }
+}
+
+Table Exercise {
+id int [pk]
+title varchar [not null]
+notes varchar
+user_id int [not null] //fk
+is_custom bool [not null, default: false]
+}
+
+Table BodyPart {
+id int [pk]
+title varchar [not null]
+region varchar [not null]
+}
+
+Table Equipment {
+id int [pk]
+title varchar [not null]
+}
+
+Table Session{
+id int [pk]
+user_id int [not null]//user fk
+workout_id int //fk
+notes varchar
+session_date date
+}
+
+Table Sets{
+id int [pk]
+performance_id int [not null] //fk
+setSeq int [not null] 
+repNum int
+weight decimal
+notes varchar
+duration int
+
+indexes {
+    (performance_id, setSeq) [unique]
+  }
+}
+
+//JUNCTION TABLES
+Table Workout_Exercises{
+id int [pk]
+workout_id int [not null]//fk
+exercise_id int [not null]//fk
+sequence int [not null] // UNIQUE(parent_id, sequence)
+
+indexes {
+    (workout_id, sequence) [unique]
+  }
+}
+
+
+
+Table Exercise_Equipment{
+exercise_id int [not null] //fk
+equipment_id int [not null] //fk
+
+indexes {
+    (exercise_id, equipment_id) [pk]
+  }
+}
+
+Table Exercise_BodyPart{
+bodyPart_id int [not null] //fk
+exercise_id int [not null] //fk
+
+indexes {
+    (exercise_id, bodyPart_id) [pk]
+  }
+}
+
+Table Performance{  
+performance_id int [pk]
+session_id int [not null]//fk
+exercise_id int [not null]//fk
+sequence int [not null]
+
+indexes {
+    (session_id, sequence) [unique]
+  }
+
+}
+
+// User relationships
+
+Ref: Workout.user_id > User.id
+
+Ref: Session.user_id > User.id
+
+Ref: Exercise.user_id > User.id
+
+
+// Workout relationships
+
+Ref: Workout_Exercises.workout_id > Workout.id
+
+Ref: Workout_Exercises.exercise_id > Exercise.id
+
+Ref: Session.workout_id > Workout.id
+
+Ref: Session.(workout_id, user_id) > Workout.(id, user_id)
+
+
+
+// Session and performance relationships
+
+Ref: Performance.session_id > Session.id
+
+Ref: Performance.exercise_id > Exercise.id
+
+Ref: Sets.performance_id > Performance.performance_id
+
+
+// Equipment relationships
+
+Ref: Exercise_Equipment.exercise_id > Exercise.id
+
+Ref: Exercise_Equipment.equipment_id > Equipment.id
+
+
+// Body part relationships
+
+Ref: Exercise_BodyPart.exercise_id > Exercise.id
+
+Ref: Exercise_BodyPart.bodyPart_id > BodyPart.id
