@@ -1,9 +1,5 @@
 USE RepTrack;
 
--- ==========================================
--- STEP 1: DROP EXISTING TABLES
--- ==========================================
-
 DROP TABLE IF EXISTS Exercise_BodyPart;
 DROP TABLE IF EXISTS Exercise_Equipment;
 DROP TABLE IF EXISTS Workout_Exercises;
@@ -16,11 +12,6 @@ DROP TABLE IF EXISTS Equipment;
 DROP TABLE IF EXISTS BodyPart;
 DROP TABLE IF EXISTS `User`;
 
-
--- ==========================================
--- STEP 2: CREATE TABLES
--- ==========================================
-
 -- USER
 
 CREATE TABLE `User` (
@@ -29,7 +20,6 @@ CREATE TABLE `User` (
     username VARCHAR(100) NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL
 );
-
 
 -- WORKOUT
 
@@ -45,7 +35,6 @@ CREATE TABLE Workout (
         REFERENCES `User`(id)
         ON DELETE CASCADE
 );
-
 
 -- EXERCISE
 
@@ -69,7 +58,6 @@ CREATE TABLE Exercise (
         ON DELETE CASCADE
 );
 
-
 -- BODY PART
 
 CREATE TABLE BodyPart (
@@ -78,14 +66,12 @@ CREATE TABLE BodyPart (
     region VARCHAR(255) NOT NULL
 );
 
-
 -- EQUIPMENT
 
 CREATE TABLE Equipment (
     id INT PRIMARY KEY AUTO_INCREMENT,
     title VARCHAR(255) NOT NULL
 );
-
 
 -- SESSION
 
@@ -106,7 +92,6 @@ CREATE TABLE `Session` (
         REFERENCES Workout(id)
         ON DELETE SET NULL
 );
-
 
 -- PERFORMANCE
 
@@ -129,7 +114,6 @@ CREATE TABLE Performance (
         ON DELETE RESTRICT
 );
 
-
 -- SETS
 
 CREATE TABLE Sets (
@@ -148,7 +132,6 @@ CREATE TABLE Sets (
         REFERENCES Performance(performance_id)
         ON DELETE CASCADE
 );
-
 
 -- WORKOUT EXERCISES
 
@@ -171,7 +154,6 @@ CREATE TABLE Workout_Exercises (
         ON DELETE RESTRICT
 );
 
-
 -- EXERCISE EQUIPMENT
 
 CREATE TABLE Exercise_Equipment (
@@ -190,7 +172,6 @@ CREATE TABLE Exercise_Equipment (
         REFERENCES Equipment(id)
         ON DELETE CASCADE
 );
-
 
 -- EXERCISE BODY PART
 
@@ -211,21 +192,9 @@ CREATE TABLE Exercise_BodyPart (
         ON DELETE CASCADE
 );
 
-
--- ==========================================
--- STEP 3: VERIFY TABLE CREATION
--- ==========================================
-
 SHOW TABLES;
 
 
--- ==========================================
--- STEP 4: INSERT SAMPLE DATA
--- ==========================================
-
-
--- USER (6 ROWS)
--- Placeholder password values for testing only.
 
 INSERT INTO `User`
 (id, email, username, password_hash)
@@ -237,8 +206,7 @@ VALUES
 (5, 'casey@example.com', 'caseygym', 'TEST_HASH_005'),
 (6, 'riley@example.com', 'rileyactive', 'TEST_HASH_006');
 
-
--- WORKOUT (6 ROWS)
+-- WORKOUT 
 
 INSERT INTO Workout
 (id, title, created, user_id, notes)
@@ -262,7 +230,7 @@ VALUES
  'Core stability exercises');
 
 
--- EXERCISE (6 ROWS)
+-- EXERCISE 
 
 INSERT INTO Exercise
 (id, title, notes, user_id, is_custom)
@@ -292,7 +260,7 @@ VALUES
  2, TRUE);
 
 
--- BODY PART (6 ROWS)
+-- BODY PART 
 
 INSERT INTO BodyPart
 (id, title, region)
@@ -305,7 +273,7 @@ VALUES
 (6, 'Gluteus Maximus', 'Hips');
 
 
--- EQUIPMENT (6 ROWS)
+-- EQUIPMENT
 
 INSERT INTO Equipment
 (id, title)
@@ -318,7 +286,7 @@ VALUES
 (6, 'Squat Rack');
 
 
--- SESSION (6 ROWS)
+-- SESSION
 
 INSERT INTO `Session`
 (id, user_id, workout_id, notes, session_date)
@@ -329,7 +297,6 @@ VALUES
 (4, 4, 4, 'Focused on shoulder strength', '2026-12-04'),
 (5, 5, 5, 'Completed full body workout', '2026-12-05'),
 (6, 6, 6, 'Completed core training', '2026-12-06');
-
 
 -- PERFORMANCE (6 ROWS)
 
@@ -344,7 +311,7 @@ VALUES
 (6, 6, 4, 1);
 
 
--- SETS (6 ROWS)
+-- SETS 
 -- Weight values are in pounds.
 -- Duration values are in seconds.
 
@@ -359,7 +326,7 @@ VALUES
 (6, 6, 1, NULL, NULL, 'Plank hold', 60);
 
 
--- WORKOUT EXERCISES (6 ROWS)
+-- WORKOUT EXERCISES
 
 INSERT INTO Workout_Exercises
 (id, workout_id, exercise_id, sequence)
@@ -372,7 +339,7 @@ VALUES
 (6, 6, 4, 1);
 
 
--- EXERCISE EQUIPMENT (6 ROWS)
+-- EXERCISE EQUIPMENT 
 
 INSERT INTO Exercise_Equipment
 (exercise_id, equipment_id)
@@ -385,7 +352,7 @@ VALUES
 (6, 2);
 
 
--- EXERCISE BODY PART (6 ROWS)
+-- EXERCISE BODY PART 
 
 INSERT INTO Exercise_BodyPart
 (bodyPart_id, exercise_id)
@@ -398,9 +365,6 @@ VALUES
 (2, 6);
 
 
--- ==========================================
--- STEP 5: VERIFY INSERTED DATA
--- ==========================================
 
 SELECT 'User' AS table_name, COUNT(*) AS total_rows
 FROM `User`
@@ -507,7 +471,7 @@ GROUP BY
 
 ORDER BY total_sets DESC;
 
--- QUERY 3: PERSONAL FITNESS RECORDS
+-- QUERY 3: PERSONAL RECORDS
 
 SELECT
     PR.username,
